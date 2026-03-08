@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+
+    <!-- Mobile viewport: prevents zoom, respects safe areas (notch/home bar) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+
+    <!-- iOS Safari: run as fullscreen web app when added to Home Screen -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FootView AI" />
+
+    <!-- Android Chrome: theme color -->
+    <meta name="theme-color" content="#02040a" />
+
+    <!-- Allow camera on iOS (required for getUserMedia in WKWebView) -->
+    <meta http-equiv="Permissions-Policy" content="camera=*" />
+
+    <title>FootView AI</title>
+  </head>
+  <body style="background:#02040a; margin:0; padding:0;">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

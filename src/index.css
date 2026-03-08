@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=DM+Mono:wght@300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg:       #02040a;
+  --bg2:      #060b14;
+  --surface:  #0b1220;
+  --border:   rgba(148,163,210,0.1);
+  --cyan:     #5de0ff;
+  --gold:     #d4a843;
+  --gold2:    #f0cc78;
+  --white:    #e8f0ff;
+  --muted:    rgba(148,163,210,0.45);
+  --glow-c:   rgba(93,224,255,0.18);
+  --glow-g:   rgba(212,168,67,0.18);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Outfit', sans-serif;
+  overflow-x: hidden;
+  overflow-y: scroll;
+  min-height: 100vh;
+}
+
+/* ── Noise grain overlay ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* ── Fonts ── */
+.font-display { font-family: 'Bebas Neue', cursive; letter-spacing: 0.04em; }
+.font-mono    { font-family: 'DM Mono', monospace; }
+.font-body    { font-family: 'Outfit', sans-serif; }
+
+/* ── Float animations ── */
+@keyframes floatA {
+  0%,100% { transform: translateY(0px)   rotate(-6deg)  scale(1); }
+  50%     { transform: translateY(-30px) rotate(3deg)   scale(1.03); }
+}
+@keyframes floatB {
+  0%,100% { transform: translateY(-8px)  rotate(8deg)   scale(1); }
+  50%     { transform: translateY(-44px) rotate(-4deg)  scale(0.97); }
+}
+@keyframes floatC {
+  0%,100% { transform: translateY(0px)   rotate(-4deg)  scale(1); }
+  50%     { transform: translateY(22px)  rotate(6deg)   scale(1.02); }
+}
+@keyframes floatD {
+  0%,100% { transform: translateY(-12px) rotate(12deg)  scale(1); }
+  50%     { transform: translateY(-38px) rotate(-8deg)  scale(1.04); }
+}
+.float-a { animation: floatA 10s ease-in-out infinite; }
+.float-b { animation: floatB 13s ease-in-out infinite; }
+.float-c { animation: floatC 16s ease-in-out infinite; }
+.float-d { animation: floatD 9s  ease-in-out infinite; }
+
+/* ── Scan line ── */
+@keyframes scanLine {
+  0%   { top: -2px; opacity: 0; }
+  5%   { opacity: 0.6; }
+  95%  { opacity: 0.6; }
+  100% { top: 100%; opacity: 0; }
+}
+.scan-line {
+  position: absolute; left: 0; right: 0; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, var(--cyan) 30%, var(--gold) 70%, transparent 100%);
+  box-shadow: 0 0 20px var(--cyan), 0 0 40px rgba(93,224,255,0.3);
+  animation: scanLine 5s linear infinite;
+}
+
+/* ── Glow button – cyan ── */
+.btn-primary {
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, rgba(93,224,255,0.08), rgba(93,224,255,0.04));
+  border: 1px solid rgba(93,224,255,0.5);
+  color: var(--cyan);
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.12em;
+  font-size: 11px;
+  text-transform: uppercase;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, rgba(93,224,255,0.15), rgba(93,224,255,0.08));
+  box-shadow: 0 0 40px rgba(93,224,255,0.3), 0 0 80px rgba(93,224,255,0.1), inset 0 1px 0 rgba(93,224,255,0.2);
+  color: #fff;
+  border-color: var(--cyan);
+}
+.btn-primary::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.06), transparent);
+  pointer-events: none;
+}
+
+/* ── Gold button ── */
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  color: #02040a;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.1em;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative; overflow: hidden;
+}
+.btn-gold:hover {
+  box-shadow: 0 0 40px rgba(212,168,67,0.4), 0 0 80px rgba(212,168,67,0.15);
+  filter: brightness(1.1);
+}
+.btn-gold::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.15), transparent);
+  pointer-events: none;
+}
+
+/* ── Card ── */
+.card {
+  background: linear-gradient(145deg, rgba(11,18,32,0.95), rgba(6,11,20,0.98));
+  border: 1px solid var(--border);
+  position: relative;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.card:hover {
+  border-color: rgba(93,224,255,0.2);
+  box-shadow: 0 8px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(93,224,255,0.05);
+}
+
+/* Corner accents */
+.corner-accent {
+  position: absolute; width: 14px; height: 14px; z-index: 20; pointer-events: none;
+}
+.corner-accent.tl { top: -1px; left: -1px; border-top: 1px solid var(--cyan); border-left: 1px solid var(--cyan); }
+.corner-accent.tr { top: -1px; right: -1px; border-top: 1px solid var(--cyan); border-right: 1px solid var(--cyan); }
+.corner-accent.bl { bottom: -1px; left: -1px; border-bottom: 1px solid var(--cyan); border-left: 1px solid var(--cyan); }
+.corner-accent.br { bottom: -1px; right: -1px; border-bottom: 1px solid var(--cyan); border-right: 1px solid var(--cyan); }
+
+/* ── Holographic shimmer ── */
+@keyframes holoShimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.holo-shimmer {
+  background: linear-gradient(105deg,
+    transparent 40%, rgba(93,224,255,0.04) 45%,
+    rgba(255,255,255,0.06) 50%, rgba(212,168,67,0.04) 55%, transparent 60%);
+  background-size: 200% 100%;
+  animation: holoShimmer 4s linear infinite;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: rgba(93,224,255,0.2); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(93,224,255,0.4); }
+
+/* ── Logo spin ── */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
